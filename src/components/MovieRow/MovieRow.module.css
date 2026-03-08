@@ -1,0 +1,119 @@
+.movieRow {
+  padding: 1vw 0;
+  position: relative;
+  overflow: visible;
+}
+
+.movieRow:hover {
+  z-index: 500;
+}
+
+.rowTitle {
+  font-size: 1.4vw;
+  font-weight: 700;
+  margin-bottom: 0.5vw;
+  padding-left: 4%;
+}
+
+.rowPosters {
+  display: flex;
+  overflow-x: auto;
+  overflow-y: visible;
+  gap: 0.6vw;
+  padding: 4vw 4% 10vw;
+  margin-top: -3vw;
+  margin-bottom: -7vw;
+  min-height: 15vw;
+  scroll-behavior: smooth;
+  position: relative;
+  align-items: center;
+}
+
+.rowPosters::-webkit-scrollbar {
+  display: none;
+}
+
+.posterWrapper {
+  flex-shrink: 0;
+  width: 18vw;
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.4s cubic-bezier(0.33, 1, 0.68, 1);
+  transition-delay: 0s;
+  z-index: 1;
+}
+
+.posterWrapper:hover {
+  transform: scale(1.2) translateY(-5%);
+  z-index: 500;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+  transition-delay: 0.35s;
+}
+
+.poster {
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.metadata {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  padding: 1vw;
+  background: #181818;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  transition-delay: 0s;
+  border-radius: 0 0 6px 6px;
+  z-index: 10000;
+}
+
+.posterWrapper:hover .metadata {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0.35s;
+}
+
+.metaIcons {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.icon {
+  width: 32px;
+  height: 32px;
+  border: 2px solid #808080;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(42, 42, 42, 0.6);
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.icon:hover {
+  border-color: #fff;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.metaInfo {
+  display: flex;
+  gap: 10px;
+  font-weight: 600;
+  color: #46d369;
+}
+
+.metaRating {
+  border: 1px solid #fff;
+  padding: 0 4px;
+  color: #fff;
+  font-size: 0.7vw;
+}

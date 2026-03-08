@@ -1,0 +1,304 @@
+.container {
+  min-height: 100vh;
+  background-color: #141414;
+  color: #fff;
+  overflow-x: hidden;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+/* Navbar */
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 0 4%;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 100;
+  background-color: #000;
+}
+
+.navbarScrolled {
+  background-color: #000;
+}
+
+.navLeft {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.logo {
+  height: 27.66px;
+  cursor: pointer;
+}
+
+.navLinks {
+  margin-left: 24px;
+  display: flex;
+  gap: 18px;
+  list-style: none;
+  font-size: 15px;
+  font-family: 'Inter', 'Roboto', sans-serif;
+}
+
+.navLinks li {
+  cursor: pointer;
+  color: #e5e5e5;
+  transition: color 0.3s ease;
+}
+
+.navLinks li.active {
+  color: #fff;
+  font-weight: 700;
+  cursor: default;
+}
+
+.navLinks li:hover:not(.active) {
+  color: #b3b3b3;
+}
+
+.navRight {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.navIcon {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  color: #fff;
+}
+
+.navIcon:hover svg {
+  opacity: 0.8;
+}
+
+.notificationBadge {
+  position: absolute;
+  top: -4px;
+  right: -6px;
+  background-color: #e50914;
+  color: white;
+  font-size: 11px;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+.profileIcon {
+  width: 35px;
+  height: 35px;
+  border-radius: 4px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.profileImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Hero */
+
+.hero {
+  position: relative;
+  height: 56.25vw;
+  max-height: 800px;
+  min-height: 500px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 4%;
+  background-size: cover;
+  background-position: center;
+}
+
+.heroContent {
+  max-width: 40%;
+  z-index: 10;
+}
+
+.heroTitle {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 800;
+}
+
+.heroDesc {
+  font-size: 1.2vw;
+  margin-bottom: 1.5vw;
+}
+
+.heroBtns {
+  display: flex;
+  gap: 1rem;
+}
+
+.btnPlay,
+.btnInfo {
+  padding: 0.6vw 1.8vw;
+  border-radius: 4px;
+  border: none;
+  font-size: 1.1vw;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btnPlay {
+  background-color: #fff;
+  color: #000;
+}
+
+.btnInfo {
+  background-color: rgba(109,109,110,0.7);
+  color: #fff;
+}
+
+/* FIXED FADE (REMOVES WHITE SHADOW) */
+
+.heroFadeBottom {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 15vw;
+  background-image: linear-gradient(
+    to bottom,
+    rgba(20,20,20,0),
+    rgba(20,20,20,0.6),
+    #141414
+  );
+}
+
+.heroRating {
+  position: absolute;
+  right: 0;
+  bottom: calc(12vw - 1px);
+  background-color: rgba(51, 51, 51, 0.6);
+  padding: 0.6vw 6vw 0.6vw 0.8vw;
+  border-left: 3px solid #dcdcdc;
+  font-size: 1.2vw;
+  display: flex;
+  align-items: center;
+  color: #fff;
+  z-index: 10;
+}
+
+/* Rows */
+
+.rowsContainer {
+  margin-top: -10.66vw;
+  position: relative;
+  z-index: 20;
+  padding-bottom: 120px;
+  overflow: visible;
+}
+
+.movieRow {
+  padding: 1vw 0;
+  position: relative;
+  overflow: visible;
+}
+
+.movieRow:hover {
+  z-index: 500;
+}
+
+.rowTitle {
+  font-size: 1.4vw;
+  font-weight: 700;
+  margin-bottom: 0.5vw;
+  padding-left: 4%;
+}
+
+.rowPosters {
+  display: flex;
+  overflow-x: auto;
+  overflow-y: visible;
+  gap: 0.6vw;
+  padding: 4vw 4% 10vw;
+  margin-top: -3vw;
+  margin-bottom: -7vw;
+  min-height: 15vw;
+  scroll-behavior: smooth;
+  position: relative;
+  align-items: center;
+}
+
+.rowPosters::-webkit-scrollbar {
+  display: none;
+}
+
+/* Poster */
+
+.posterWrapper {
+  flex-shrink: 0;
+  width: 18vw;
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.4s cubic-bezier(0.33, 1, 0.68, 1);
+  z-index: 1;
+}
+
+.posterWrapper:hover {
+  transform: scale(1.2) translateY(-5%);
+  z-index: 500;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+}
+
+.poster {
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+/* Metadata */
+
+.metadata {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  padding: 1vw;
+  background: #181818;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  border-radius: 0 0 6px 6px;
+  z-index: 10000;
+}
+
+.posterWrapper:hover .metadata {
+  opacity: 1;
+  visibility: visible;
+}
+
+.metaIcons {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.metaInfo {
+  display: flex;
+  gap: 10px;
+  font-weight: 600;
+  color: #46d369;
+}
+
+.metaRating {
+  border: 1px solid #fff;
+  padding: 0 4px;
+  color: #fff;
+  font-size: 0.7vw;
+}
